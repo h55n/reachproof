@@ -39,7 +39,7 @@ same buyer without ripping out a contract.
 Measured on four real public applications and their real pinned dependencies, 327 findings, reproducible with
 one command (`make eval`):
 
-- **77 findings dismissed** with a mechanical proof: not imported anywhere in the app, and not declared by any
+- **101 findings dismissed** with a mechanical proof: not imported anywhere in the app, and not declared by any
   package the app imports.
 - **5 findings proven reachable** with a quoted path from an entrypoint to the named function.
 - **166 findings a retrieval-based triage dismisses**, of which a hand-checked sample of 54 found **30 wrong**:

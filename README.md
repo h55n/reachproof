@@ -133,7 +133,7 @@ all four apps was not run in this environment because a shell call here is cappe
   [#1408](https://github.com/hydra-db/selfgraph/issues/1408), fixed in
   [#1443](https://github.com/hydra-db/selfgraph/pull/1443); `make setup` pins the fix commit `267d0caf`.
 - **Symbol coverage is the ceiling.** 0 of 27,277 PyPI advisories in OSV carry structured function data (Go:
-  11.2%). 12 of our 327 findings name a function. Everything else is answered at package level or as undecided.
+  11.2%). 17 of our 327 findings name a function. Everything else is answered at package level or as undecided.
 - **Dynamic dispatch.** A path that runs through a framework hook (SQLAlchemy `set` listener) needs a modelled
   edge, counted separately. Without it the bleach finding would be a false negative.
 - **Closure gaps.** In the first run, 9 packages in flasky's environment had requirements that could not be read in

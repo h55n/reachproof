@@ -162,7 +162,7 @@ def frame(t):
             img2, d2 = canvas()
             img, d = img2, d2
         d.text((80, 700), "327 findings", font=H2, fill=tuple(int(c * a / 255) for c in INK))
-        d.text((80, 790), "77 dismissed with proof", font=H2, fill=tuple(int(c * a / 255) for c in INK))
+        d.text((80, 790), "101 dismissed with proof", font=H2, fill=tuple(int(c * a / 255) for c in INK))
         d.text((80, 880), "5 provable paths", font=H2, fill=tuple(int(c * a / 255) for c in GREEN))
         d.text((80, 1030), "Four real apps. HydraDB graph.", font=BODY, fill=tuple(int(c * a / 255) for c in DIM))
         d.text((80, 1090), "No account, no API key.", font=BODY, fill=tuple(int(c * a / 255) for c in DIM))
@@ -179,7 +179,8 @@ def frame(t):
 def main():
     dur = 22.5
     n = int(dur * FPS)
-    out = "/downloads/reachproof/demo/reachproof-launch.mp4"
+    here = os.path.dirname(os.path.abspath(__file__))
+    out = os.path.join(here, "reachproof-launch.mp4")
     p = subprocess.Popen(
         ["/opt/instinct/media/bin/ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",

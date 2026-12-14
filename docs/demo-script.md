@@ -35,7 +35,7 @@ code never sees it. The graph walks it: `client.py:38` to `adapters.py:141` to `
 make eval && cat results/table.md
 ```
 
-327 findings across four real apps. The graph dismisses 77 with a proof attached. Flat retrieval dismisses 166,
+327 findings across four real apps. The graph dismisses 101 with a proof attached. Flat retrieval dismisses 166,
 and on a hand-checked sample of 54 of those, 30 are wrong - it throws away werkzeug, jinja2 and mako, which the
 app's own Flask and Alembic dependencies pull in. Presence scanners dismiss nothing.
 

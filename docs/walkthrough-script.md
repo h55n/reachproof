@@ -77,7 +77,7 @@ This is the centre of the video. Slow down here. Let the viewer read.
 **Do:** switch to the terminal, `results/table.md` on screen. Keep the same window, do not resize.
 
 **Say:**
-> "Same pipeline over all four apps. Seventy-seven findings dismissed, each with a mechanical reason:
+> "Same pipeline over all four apps. One hundred and one findings dismissed, each with a mechanical reason:
 > the package is not imported by the app and not declared by anything the app imports. Five provable
 > paths. And the part that matters for the comparison: on a hand-checked sample of sixty-one
 > findings, a flat retrieval baseline over the same text dismissed thirty of them wrongly. Precision
@@ -105,7 +105,7 @@ of edge without needing a diagram.
 
 **Say:**
 > "Two limits, stated on the page and in the README. OSV carries function-level data for almost no
-> Python advisories, so twelve of our three hundred and twenty-seven findings name a function; the
+> Python advisories, so seventeen of our three hundred and twenty-seven findings name a function; the
 > rest are answered at package level or left undecided. And dismissals describe runtime
 > reachability, not whether a developer should care. Everything here reruns from public data with
 > `make eval`. No account, no API key, no paid service. Thanks for watching."

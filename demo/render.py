@@ -102,7 +102,7 @@ def main() -> None:
     plan.append(("term", 22, {
         "cmd": "./reachproof dismissals --app flasky --list | head -9",
         "file": "demo/dismissals.txt",
-        "caption": "327 findings, 77 dismissed with a proof attached"}))
+        "caption": "327 findings, 101 dismissed with a proof attached"}))
     plan.append(("term", 20, {
         "cmd": "cat results/table.md",
         "file": "demo/table.md",
