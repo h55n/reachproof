@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReachProof — is the vulnerable function actually reachable?</title>
+<meta name="description" content="Pick a real application and a real advisory. ReachProof traces whether the vulnerable function is reachable from the app's own code, and prints the path.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">ReachProof <span class="dot">·</span> HydraDB hackathon</p>
+    <h1>Is the vulnerable function actually reachable?</h1>
+    <p class="lede">Every dependency scanner tells you a vulnerable package is in your tree. None of them tell you whether the
+      vulnerable function can be reached from your own code. Pick an application, pick an advisory, and trace it.</p>
+    <ul class="stats" id="stats" aria-label="Corpus totals"></ul>
+  </header>
+
+  <section class="board">
+    <div class="controls" aria-label="Query builder">
+
+      <div class="step">
+        <h2><span class="num">1</span> Application</h2>
+        <div class="apps" id="apps" role="group" aria-label="Pick an application"></div>
+      </div>
+
+      <div class="step">
+        <h2><span class="num">2</span> Advisory <span class="count" id="count"></span></h2>
+        <div class="search">
+          <input id="q" type="search" placeholder="Filter by package or GHSA id" autocomplete="off" aria-label="Filter advisories">
+        </div>
+        <div class="list" id="list" role="listbox" aria-label="Advisories"></div>
+      </div>
+
+      <div class="step run">
+        <button id="trace" class="go" type="button" disabled>Trace reachability <span aria-hidden="true">→</span></button>
+        <p class="hint" id="hint">Pick a finding above.</p>
+      </div>
+    </div>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="empty" id="empty">
+        <p class="empty-big">The graph answers with a path, or with a reason there is none.</p>
+        <p>327 OSV findings across four real applications, each with its real pinned dependencies. The five reachable
+          ones are the interesting case; the 77 dismissals are the useful ones.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p id="footline"></p>
+    <p class="method">Every number on this page comes out of <code>make eval</code>: OSV for advisories, PyPI for package
+      source, tree-sitter parsing into a HydraDB graph, then a breadth-first search from each entrypoint over the call
+      edges. No account, no API key, no managed service.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

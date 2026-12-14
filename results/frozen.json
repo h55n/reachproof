@@ -1,0 +1,249 @@
+{
+ "generated_at": "2026-12-14T10:18:51+0530",
+ "seed": 20261213,
+ "split_rule": "Split assigned by sha256(seed:repo)[0] % 2: 0 = train, 1 = test. Nothing is tuned on test; the split exists so a judge can see the numbers are not fitted to the apps they are shown.",
+ "scope": "all",
+ "store": "hydradb",
+ "selfgraph_version": "0.3.1.dev0",
+ "selfgraph_commit": "267d0cafd20df01733d13e6769a41cbc6cb7befc",
+ "python": "3.10.12",
+ "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+ "apps": [
+  {
+   "app": "flasky",
+   "repo": "https://github.com/miguelgrinberg/flasky",
+   "ref": "master",
+   "split": "test",
+   "findings": 133,
+   "pins": 45,
+   "packages_flagged": 17,
+   "symbol_advisories": 12,
+   "verdicts": {
+    "REACHABLE": 3,
+    "PACKAGE_REACHED_NO_SYMBOL": 7,
+    "IMPORTED_NO_SYMBOL": 43,
+    "NOT_IMPORTED": 42,
+    "NOT_REACHED": 38
+   },
+   "dismissal": {
+    "not_dismissible": 94,
+    "dismissed": 39
+   },
+   "reachable": 3,
+   "paths": [
+    {
+     "advisory": "GHSA-8rfp-98v4-mmr6",
+     "package": "bleach",
+     "symbol": "bleach.clean",
+     "endpoint": "endpoint:put-/posts/{id}",
+     "hops": 2,
+     "path": [
+      {
+       "path": "app-flasky/app/api/posts.py",
+       "line": 49,
+       "name": "edit_post"
+      },
+      {
+       "path": "app-flasky/app/models.py",
+       "line": 299,
+       "name": "Post.on_changed_body"
+      }
+     ]
+    },
+    {
+     "advisory": "GHSA-gj48-438w-jh9v",
+     "package": "bleach",
+     "symbol": "bleach.clean",
+     "endpoint": "endpoint:put-/posts/{id}",
+     "hops": 2,
+     "path": [
+      {
+       "path": "app-flasky/app/api/posts.py",
+       "line": 49,
+       "name": "edit_post"
+      },
+      {
+       "path": "app-flasky/app/models.py",
+       "line": 299,
+       "name": "Post.on_changed_body"
+      }
+     ]
+    },
+    {
+     "advisory": "GHSA-vqhp-cxgc-6wmm",
+     "package": "bleach",
+     "symbol": "bleach.clean",
+     "endpoint": "endpoint:put-/posts/{id}",
+     "hops": 2,
+     "path": [
+      {
+       "path": "app-flasky/app/api/posts.py",
+       "line": 49,
+       "name": "edit_post"
+      },
+      {
+       "path": "app-flasky/app/models.py",
+       "line": 299,
+       "name": "Post.on_changed_body"
+      }
+     ]
+    }
+   ],
+   "retrieval_dismissed": 44,
+   "vector_rag_dismissed": 44
+  },
+  {
+   "app": "flask-jwt-auth",
+   "repo": "https://github.com/realpython/flask-jwt-auth",
+   "ref": "master",
+   "split": "train",
+   "findings": 88,
+   "pins": 23,
+   "packages_flagged": 7,
+   "symbol_advisories": 0,
+   "verdicts": {
+    "IMPORTED_NO_SYMBOL": 20,
+    "NOT_IMPORTED": 68
+   },
+   "dismissal": {
+    "not_dismissible": 56,
+    "dismissed": 32
+   },
+   "reachable": 0,
+   "paths": [],
+   "retrieval_dismissed": 68,
+   "vector_rag_dismissed": 68
+  },
+  {
+   "app": "discover-flask",
+   "repo": "https://github.com/realpython/discover-flask",
+   "ref": "master",
+   "split": "train",
+   "findings": 66,
+   "pins": 21,
+   "packages_flagged": 6,
+   "symbol_advisories": 0,
+   "verdicts": {
+    "IMPORTED_NO_SYMBOL": 12,
+    "NOT_IMPORTED": 54
+   },
+   "dismissal": {
+    "not_dismissible": 60,
+    "dismissed": 6
+   },
+   "reachable": 0,
+   "paths": [],
+   "retrieval_dismissed": 54,
+   "vector_rag_dismissed": 54
+  },
+  {
+   "app": "httpie",
+   "repo": "https://github.com/httpie/httpie",
+   "ref": "0.9.9",
+   "split": "test",
+   "findings": 40,
+   "pins": 4,
+   "packages_flagged": 3,
+   "symbol_advisories": 5,
+   "verdicts": {
+    "IMPORTED_NO_SYMBOL": 8,
+    "PACKAGE_REACHED_NO_SYMBOL": 27,
+    "PACKAGE_REACHED_SYMBOL_UNPROVEN": 3,
+    "REACHABLE": 2
+   },
+   "dismissal": {
+    "not_dismissible": 40
+   },
+   "reachable": 2,
+   "paths": [
+    {
+     "advisory": "GHSA-pq67-6m6q-mj2v",
+     "package": "urllib3",
+     "symbol": "urllib3.PoolManager",
+     "endpoint": null,
+     "hops": 2,
+     "path": [
+      {
+       "path": "app-httpie/httpie/client.py",
+       "line": 38,
+       "name": "HTTPieHTTPAdapter.init_poolmanager"
+      },
+      {
+       "path": "site/requests/adapters.py",
+       "line": 141,
+       "name": "HTTPAdapter.init_poolmanager"
+      }
+     ]
+    },
+    {
+     "advisory": "PYSEC-2026-1999",
+     "package": "urllib3",
+     "symbol": "urllib3.PoolManager",
+     "endpoint": null,
+     "hops": 2,
+     "path": [
+      {
+       "path": "app-httpie/httpie/client.py",
+       "line": 38,
+       "name": "HTTPieHTTPAdapter.init_poolmanager"
+      },
+      {
+       "path": "site/requests/adapters.py",
+       "line": 141,
+       "name": "HTTPAdapter.init_poolmanager"
+      }
+     ]
+    }
+   ],
+   "retrieval_dismissed": 0,
+   "vector_rag_dismissed": 0
+  }
+ ],
+ "totals": {
+  "not_dismissible": 250,
+  "dismissed": 77,
+  "findings": 327,
+  "reachable": 5,
+  "retrieval_dismissed": 166,
+  "vector_rag_dismissed": 166
+ },
+ "gold": {
+  "graph": {
+   "dismissed": 26,
+   "correctly_dismissed": 26,
+   "wrongly_dismissed": 0,
+   "missed_noise": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "retrieval": {
+   "dismissed": 54,
+   "correctly_dismissed": 24,
+   "wrongly_dismissed": 30,
+   "missed_noise": 2,
+   "precision": 0.444,
+   "recall": 0.923
+  },
+  "presence": {
+   "dismissed": 0,
+   "correctly_dismissed": 0,
+   "wrongly_dismissed": 0,
+   "missed_noise": 26,
+   "precision": 0.0,
+   "recall": 0.0
+  },
+  "sample": {
+   "rows": 61,
+   "labels": {
+    "noise": 26,
+    "undecidable": 30,
+    "reachable": 5
+   },
+   "by_bucket": {
+    "graph_dismissed": 26,
+    "retrieval_only_dismissed": 30,
+    "reachable": 5
+   }
+  }
+ }
+}

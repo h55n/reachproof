@@ -1,0 +1,9 @@
+
+GHSA-pq67-6m6q-mj2v  urllib3==1.19.1  severity=MODERATE
+  -> urllib3.PoolManager   reachable from an app entrypoint in 2 hop(s)
+    app-httpie/httpie/client.py:38  HTTPieHTTPAdapter.init_poolmanager
+        super(HTTPieHTTPAdapter, self).init_poolmanager(*args, **kwargs)
+      --CALLS-->  site/requests/adapters.py:141  HTTPAdapter.init_poolmanager
+    site/requests/adapters.py:141  HTTPAdapter.init_poolmanager
+        self.poolmanager = PoolManager(num_pools=connections, maxsize=maxsize,
+      --CONSTRUCTS-->  site/requests/packages/urllib3/poolmanager.py:83  PoolManager

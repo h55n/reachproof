@@ -1,0 +1,8 @@
+
+GHSA-8rfp-98v4-mmr6  bleach==2.0.0  severity=LOW
+  -> bleach.clean   reachable from endpoint:put-/posts/{id} in 2 hop(s)
+    app-flasky/app/api/posts.py:49  edit_post
+      --MODELLED_CALL-->  app-flasky/app/models.py:299  Post.on_changed_body
+    app-flasky/app/models.py:299  Post.on_changed_body
+        target.body_html = bleach.linkify(bleach.clean(
+      --CALLS-->  site/bleach/__init__.py:23  clean

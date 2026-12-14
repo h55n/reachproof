@@ -1,0 +1,4 @@
+#!/bin/sh
+# Thin wrapper so the demo commands read as `./reachproof audit --app httpie --advisory ...`
+HERE=$(cd "$(dirname "$0")" && pwd)
+exec "${PY:-/downloads/venv/bin/python}" "$HERE/cli.py" "$@"

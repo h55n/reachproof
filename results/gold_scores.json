@@ -1,0 +1,26 @@
+{
+ "graph": {
+  "dismissed": 26,
+  "correctly_dismissed": 26,
+  "wrongly_dismissed": 0,
+  "missed_noise": 0,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "retrieval": {
+  "dismissed": 54,
+  "correctly_dismissed": 24,
+  "wrongly_dismissed": 30,
+  "missed_noise": 2,
+  "precision": 0.444,
+  "recall": 0.923
+ },
+ "presence": {
+  "dismissed": 0,
+  "correctly_dismissed": 0,
+  "wrongly_dismissed": 0,
+  "missed_noise": 26,
+  "precision": 0.0,
+  "recall": 0.0
+ }
+}

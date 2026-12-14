@@ -1,0 +1,9 @@
+flasky: 133 findings  {'not_dismissible': 94, 'dismissed': 39}
+  dismissed  certifi==2017.7.27.1  GHSA-xqr8-7jwr-rhp7  (no import in the app and not in the closure of the packages it imports; caveat: requiremen)
+  dismissed  certifi==2017.7.27.1  PYSEC-2023-135  (no import in the app and not in the closure of the packages it imports; caveat: requiremen)
+  dismissed  certifi==2017.7.27.1  PYSEC-2024-230  (no import in the app and not in the closure of the packages it imports; caveat: requiremen)
+  dismissed  gunicorn==19.7.1  GHSA-hc5x-x2vx-497g  (no import in the app and not in the closure of the packages it imports; caveat: requiremen)
+  dismissed  gunicorn==19.7.1  GHSA-w3h3-4rj7-4ph4  (no import in the app and not in the closure of the packages it imports; caveat: requiremen)
+  dismissed  gunicorn==19.7.1  PYSEC-2026-1433  (no import in the app and not in the closure of the packages it imports; caveat: requiremen)
+  dismissed  gunicorn==19.7.1  PYSEC-2026-1434  (no import in the app and not in the closure of the packages it imports; caveat: requiremen)
+  dismissed  httpie==0.9.9  GHSA-6pc9-xqrg-wfqw  (no import in the app and not in the closure of the packages it imports; caveat: requiremen)
