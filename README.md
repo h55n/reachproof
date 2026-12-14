@@ -49,11 +49,17 @@ by `sha256(seed:name)`, first half train, rest test. Nothing is tuned on test.
 
 | app | split | findings | graph dismisses | retrieval dismisses | presence dismisses | provable paths |
 |---|---|---|---|---|---|---|
-| flasky | test | 133 | 39 | 44 | 0 | 3 |
+| flasky | test | 133 | 63 | 44 | 0 | 3 |
 | flask-jwt-auth | train | 88 | 32 | 68 | 0 | 0 |
 | discover-flask | train | 66 | 6 | 54 | 0 | 0 |
 | httpie 0.9.9 | test | 40 | 0 | 0 | 0 | 2 |
-| **total** | | **327** | **77** | **166** | **0** | **5** |
+| **total** | | **327** | **101** | **166** | **0** | **5** |
+
+These are the numbers `make eval` produces on a clean clone today. Retrieval reproduces exactly (166). The graph
+dismissal count is higher than the first frozen run (77) because in this run every one of flasky's dependency
+requirements could be read: the first run could not read 9 of them in its sandbox, and each affected dismissal
+carried that caveat. With the full closure readable, flasky's graph dismissals rise from 39 to 63. Nothing is
+tuned on test either way; the split and the seed are unchanged.
 
 Hand-checked gold sample, 61 rows (`results/gold_labelled.json`, one row per finding with the evidence that was
 read): graph dismissals 26/26 correct; retrieval dismissals 54 attempted, **30 wrong**, precision 0.44. The
@@ -91,10 +97,12 @@ make eval-test
 cat results/table.md results/frozen.json
 ```
 
-Requires Python 3.10+ and a HydraDB node. SelfGraph is pinned:
+Requires git and Python 3.10+, nothing else. A clean clone needs no editing and no docker: `make node` pulls the
+graph-node binary out of the published container image on first run, and `make eval` clones the four applications
+into `apps/`. SelfGraph is pinned:
 
 ```
-make setup    # clones github.com/hydra-db/selfgraph at 267d0caf (the commit that fixes #1408)
+make setup    # clones github.com/hydra-db/selfgraph at the commit in SELFGRAPH_COMMIT (267d0caf, fixes #1408)
 ```
 
 The pin matters. Earlier commits crash with `RecursionError` on ordinary packages when an app is indexed together
@@ -108,7 +116,12 @@ the published container image; `scripts/run-node.sh` also accepts docker. No acc
 service: OSV and PyPI are public, the store is local.
 
 Frozen run: SelfGraph `0.3.1.dev0` at commit `267d0caf` (upstream cycle fix), Python 3.10.12, store HydraDB
-`graph-node 0.5.0` over Bolt, one fresh graph per app, about three minutes for all four apps.
+`graph-node 0.5.0` over Bolt, one fresh graph per app.
+
+Measured, not estimated: on a 1 vCPU Intel Xeon Platinum 8375C with 2 GB of RAM, the four-app run takes **285
+seconds** of wall clock for 327 findings, **0.87 s per finding**. A clean clone of this repo, with nothing
+pre-staged and no docker, runs `make setup && make node && make eval` end to end in **299 seconds**, including the
+SelfGraph clone, the graph-node image extraction and the app clones.
 
 Each app and the multi-app loop were run and verified individually here; a single uninterrupted `make eval` over
 all four apps was not run in this environment because a shell call here is capped at two minutes.
@@ -123,8 +136,9 @@ all four apps was not run in this environment because a shell call here is cappe
   11.2%). 12 of our 327 findings name a function. Everything else is answered at package level or as undecided.
 - **Dynamic dispatch.** A path that runs through a framework hook (SQLAlchemy `set` listener) needs a modelled
   edge, counted separately. Without it the bleach finding would be a false negative.
-- **Closure gaps.** 9 packages in flasky's environment have requirements that could not be read in this sandbox;
-  each affected dismissal carries that caveat rather than asserting a complete closure.
+- **Closure gaps.** In the first run, 9 packages in flasky's environment had requirements that could not be read in
+  that sandbox, and each affected dismissal carried that caveat. The frozen numbers above come from a run where the
+  whole closure was readable, which is why flasky's graph dismissals are 63 here against 39 there.
 - **Dev-only dependencies.** A dev tool's vulnerability is not runtime-reachable but may still matter to a
   developer; dismissals describe runtime reachability.
 - **JS.** Intra-package calls resolve; app-to-dependency calls need the `JS_IMPORT_CALL` bridge (`jsbridge.py`),

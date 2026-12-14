@@ -5,7 +5,7 @@ set -euo pipefail
 trap 'pkill -f graph-node 2>/dev/null || true' EXIT INT TERM
 HERE=$(cd "$(dirname "$0")" && pwd)
 export HERE
-PY=${PY:-/downloads/venv/bin/python}
+PY=${PY:-python3}
 WHICH=${1:-all}
 ONLY=${2:-}
 export REACH_STORE=${REACH_STORE:-hydradb}
@@ -25,7 +25,7 @@ stop_node() { pkill -f graph-node 2>/dev/null || true; }
 echo "== scope: $WHICH ${ONLY:-(all apps)}"
 $PY "$HERE/split.py" "$WHICH"
 
-$PY "$HERE/list_apps.py" "$WHICH" "$ONLY" | while IFS=: read -r name path; do
+$PY "$HERE/fetch_apps.py" "$WHICH" "$ONLY" | while IFS=: read -r name path; do
   echo "== $name ($path)"
   export REACH_HOME="$HERE/data/$name" REACH_APP="$path"
   mkdir -p "$REACH_HOME"

@@ -5,3 +5,5 @@ site/
 *.kuzu
 __pycache__/
 results/dismissal_bench.json
+apps/
+.selfgraph/

@@ -3,7 +3,8 @@
 # A clean clone reproduces the numbers without waiting for an upstream merge.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")/.." && pwd)
-COMMIT=${SELFGRAPH_COMMIT:-ab2c77bb3744c2db81813c357bb742f8fa9738db}
+PINNED=$(cat "$HERE/SELFGRAPH_COMMIT" 2>/dev/null || true)
+COMMIT=${SELFGRAPH_COMMIT:-${PINNED:-ab2c77bb3744c2db81813c357bb742f8fa9738db}}
 WORK=${SELFGRAPH_SRC:-$HERE/.selfgraph}
 PY=${PY:-python3}
 if [ ! -d "$WORK/.git" ]; then

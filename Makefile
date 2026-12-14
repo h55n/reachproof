@@ -1,4 +1,4 @@
-PY ?= /downloads/venv/bin/python
+PY ?= python3
 
 .PHONY: eval eval-test eval-train node demo setup clean
 

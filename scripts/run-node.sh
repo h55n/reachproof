@@ -14,6 +14,11 @@ export CLOUD_PROVIDER=local LOCAL_PATH=$ROOT/store GRAPH_NAMESPACE=default GRAPH
   GRAPH_BOLT_NODE_ADDRESSES=node-0=127.0.0.1:17687 GRAPH_HTTP_ADDR=127.0.0.1:18443 \
   GRAPH_ADMIN_ADDR=127.0.0.1:19091 RUST_MIN_STACK=33554432 GRAPH_USAGE_REPORT_ENABLED=false RUST_LOG=error
 
+# First run on a clean clone: pull the graph-node binary out of the published container image (no docker needed).
+if [ ! -x "$BIN" ] && ! command -v docker >/dev/null 2>&1; then
+  "$HERE/scripts/fetch-image.sh" >&2
+fi
+
 if [ -x "$BIN" ] && [ -x "$LOADER" ]; then
   ($LOADER --library-path "$LIBS" "$BIN" > "$ROOT/node.log" 2>&1 &)
 elif command -v docker >/dev/null 2>&1; then

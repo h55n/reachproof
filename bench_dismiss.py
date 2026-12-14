@@ -38,8 +38,9 @@ def run():
                          "retrieval": "dismissed" if retrieval_dismiss else "not_dismissed",
                          "vector_rag": "dismissed" if vector_dismiss else "not_dismissed",
                          "in_app_text": bool(re.search(r"\b" + "|".join(re.escape(n) for n in names) + r"\b", text_all))})
-    os.makedirs("/downloads/reachproof/results", exist_ok=True)
-    json.dump(rows, open("/downloads/reachproof/results/dismissal_bench.json", "w"), indent=1)
+    results = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+    os.makedirs(results, exist_ok=True)
+    json.dump(rows, open(os.path.join(results, "dismissal_bench.json"), "w"), indent=1)
     from collections import Counter
     for app in [a[0] for a in APPS]:
         sub = [r for r in rows if r["app"] == app]

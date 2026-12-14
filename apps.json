@@ -2,9 +2,33 @@
   "seed": 20261213,
   "note": "Split assigned by sha256(seed:repo)[0] % 2: 0 = train, 1 = test. Nothing is tuned on test; the split exists so a judge can see the numbers are not fitted to the apps they are shown.",
   "apps": [
-    {"name": "flasky", "repo": "https://github.com/miguelgrinberg/flasky", "ref": "master", "path": "/downloads/app-flasky", "pins": "exact"},
-    {"name": "flask-jwt-auth", "repo": "https://github.com/realpython/flask-jwt-auth", "ref": "master", "path": "/downloads/app-flask-jwt-auth", "pins": "exact"},
-    {"name": "discover-flask", "repo": "https://github.com/realpython/discover-flask", "ref": "master", "path": "/downloads/app-discover-flask", "pins": "exact"},
-    {"name": "httpie", "repo": "https://github.com/httpie/httpie", "ref": "0.9.9", "path": "/downloads/app-httpie", "pins": "ranges resolved to the commit date"}
+    {
+      "name": "flasky",
+      "repo": "https://github.com/miguelgrinberg/flasky",
+      "ref": "master",
+      "path": "apps/flasky",
+      "pins": "exact"
+    },
+    {
+      "name": "flask-jwt-auth",
+      "repo": "https://github.com/realpython/flask-jwt-auth",
+      "ref": "master",
+      "path": "apps/flask-jwt-auth",
+      "pins": "exact"
+    },
+    {
+      "name": "discover-flask",
+      "repo": "https://github.com/realpython/discover-flask",
+      "ref": "master",
+      "path": "apps/discover-flask",
+      "pins": "exact"
+    },
+    {
+      "name": "httpie",
+      "repo": "https://github.com/httpie/httpie",
+      "ref": "0.9.9",
+      "path": "apps/httpie",
+      "pins": "ranges resolved to the commit date"
+    }
   ]
 }

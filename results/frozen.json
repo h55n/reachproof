@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T10:18:51+0530",
+ "generated_at": "2026-12-14T19:44:36+0530",
  "seed": 20261213,
  "split_rule": "Split assigned by sha256(seed:repo)[0] % 2: 0 = train, 1 = test. Nothing is tuned on test; the split exists so a judge can see the numbers are not fitted to the apps they are shown.",
  "scope": "all",
@@ -15,7 +15,7 @@
    "ref": "master",
    "split": "test",
    "findings": 133,
-   "pins": 45,
+   "pins": 43,
    "packages_flagged": 17,
    "symbol_advisories": 12,
    "verdicts": {
@@ -26,8 +26,8 @@
     "NOT_REACHED": 38
    },
    "dismissal": {
-    "not_dismissible": 94,
-    "dismissed": 39
+    "not_dismissible": 70,
+    "dismissed": 63
    },
    "reachable": 3,
    "paths": [
@@ -39,12 +39,12 @@
      "hops": 2,
      "path": [
       {
-       "path": "app-flasky/app/api/posts.py",
+       "path": "flasky/app/api/posts.py",
        "line": 49,
        "name": "edit_post"
       },
       {
-       "path": "app-flasky/app/models.py",
+       "path": "flasky/app/models.py",
        "line": 299,
        "name": "Post.on_changed_body"
       }
@@ -58,12 +58,12 @@
      "hops": 2,
      "path": [
       {
-       "path": "app-flasky/app/api/posts.py",
+       "path": "flasky/app/api/posts.py",
        "line": 49,
        "name": "edit_post"
       },
       {
-       "path": "app-flasky/app/models.py",
+       "path": "flasky/app/models.py",
        "line": 299,
        "name": "Post.on_changed_body"
       }
@@ -77,12 +77,12 @@
      "hops": 2,
      "path": [
       {
-       "path": "app-flasky/app/api/posts.py",
+       "path": "flasky/app/api/posts.py",
        "line": 49,
        "name": "edit_post"
       },
       {
-       "path": "app-flasky/app/models.py",
+       "path": "flasky/app/models.py",
        "line": 299,
        "name": "Post.on_changed_body"
       }
@@ -164,7 +164,7 @@
      "hops": 2,
      "path": [
       {
-       "path": "app-httpie/httpie/client.py",
+       "path": "httpie/httpie/client.py",
        "line": 38,
        "name": "HTTPieHTTPAdapter.init_poolmanager"
       },
@@ -183,7 +183,7 @@
      "hops": 2,
      "path": [
       {
-       "path": "app-httpie/httpie/client.py",
+       "path": "httpie/httpie/client.py",
        "line": 38,
        "name": "HTTPieHTTPAdapter.init_poolmanager"
       },
@@ -200,8 +200,8 @@
   }
  ],
  "totals": {
-  "not_dismissible": 250,
-  "dismissed": 77,
+  "not_dismissible": 226,
+  "dismissed": 101,
   "findings": 327,
   "reachable": 5,
   "retrieval_dismissed": 166,
