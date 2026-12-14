@@ -11,6 +11,9 @@ database with **SelfGraph** turning source and advisory text into the graph.
 make eval     # rebuild every number below from public data, no account, no API key
 ```
 
+**Live: [h55n.github.io/reachproof](https://h55n.github.io/reachproof/)** — pick an app, pick an advisory,
+press trace.
+
 There is a page you can click: `web/index.html`, four static files, no build step. Pick one of the
 four applications, pick an advisory from its real findings, press **Trace reachability**, and read
 the path with its quoted source lines next to what a manifest scanner and a text search would have
