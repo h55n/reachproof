@@ -11,14 +11,37 @@ from paths import CACHE
 SPEC = re.compile(r"^\s*([A-Za-z0-9_.\-]+)\s*(.*)$")
 
 def _pypi(name: str) -> dict:
+    """PyPI metadata for a package, cached on disk once a lookup succeeds.
+
+    Only a real answer is cached. A failed fetch used to be written out as `{}`,
+    which then looked like a valid cache hit forever and left every range in that
+    package unresolved. A corrupt cache file is treated as a miss and refetched
+    instead of raising.
+    """
     path = os.path.join(CACHE, f"pypi-{name.lower()}.json")
     if os.path.exists(path):
-        return json.load(open(path))
+        try:
+            with open(path, encoding="utf-8") as f:
+                cached = json.load(f)
+            if cached:
+                return cached
+        except (OSError, ValueError):
+            pass
     try:
-        data = json.load(urllib.request.urlopen(f"https://pypi.org/pypi/{name}/json", timeout=45))
+        with urllib.request.urlopen(f"https://pypi.org/pypi/{name}/json", timeout=45) as response:
+            data = json.load(response)
     except Exception:
-        data = {}
-    json.dump(data, open(path, "w"))
+        return {}
+    if not data:
+        return {}
+    tmp = path + ".tmp"
+    try:
+        os.makedirs(CACHE, exist_ok=True)
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f)
+        os.replace(tmp, path)
+    except OSError:
+        pass
     return data
 
 def commit_date(root: str) -> str | None:
