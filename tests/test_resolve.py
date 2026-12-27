@@ -72,3 +72,35 @@ def test_a_cached_success_is_reused_without_the_network(cache, monkeypatch):
 
     monkeypatch.setattr(resolve.urllib.request, "urlopen", boom)
     assert resolve._pypi("httpx") == {"info": {"version": "0.27.0"}}
+
+
+def test_a_failed_release_lookup_is_not_cached(cache, monkeypatch):
+    def boom(*args, **kwargs):
+        raise OSError("network down")
+
+    monkeypatch.setattr(resolve.urllib.request, "urlopen", boom)
+
+    assert resolve.requires("requests", "2.31.0") == []
+    assert list(cache.iterdir()) == [], "a failed lookup must leave no cache entry"
+
+    monkeypatch.setattr(
+        resolve.urllib.request,
+        "urlopen",
+        lambda *a, **k: FakeResponse({"info": {"requires_dist": ["urllib3>=1.21.1"]}}),
+    )
+    assert resolve.requires("requests", "2.31.0") == ["urllib3>=1.21.1"]
+
+
+def test_a_corrupt_release_cache_file_is_a_miss(cache, monkeypatch):
+    path = cache / "pypi-requests-2.31.0.json"
+    path.write_text("{not json", encoding="utf-8")
+    monkeypatch.setattr(
+        resolve.urllib.request,
+        "urlopen",
+        lambda *a, **k: FakeResponse({"info": {"requires_dist": ["urllib3>=1.21.1"]}}),
+    )
+
+    assert resolve.requires("requests", "2.31.0") == ["urllib3>=1.21.1"]
+    assert json.loads(path.read_text(encoding="utf-8")) == {
+        "info": {"requires_dist": ["urllib3>=1.21.1"]}
+    }

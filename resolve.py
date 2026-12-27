@@ -181,14 +181,37 @@ def resolve(root: str) -> list[tuple[str, str, str, str]]:
     return sorted(out)
 
 def _pypi_release(name: str, version: str) -> dict:
+    """PyPI metadata for one released version, cached on disk once a lookup succeeds.
+
+    Only a real answer is cached. A failed fetch used to be written out as `{}`,
+    which then looked like a valid cache hit and left that package's dependencies
+    out of `closure()` for good. A corrupt cache file is a miss and is refetched
+    instead of raising.
+    """
     path = os.path.join(CACHE, f"pypi-{name.lower()}-{version}.json")
     if os.path.exists(path):
-        return json.load(open(path))
+        try:
+            with open(path, encoding="utf-8") as f:
+                cached = json.load(f)
+            if cached:
+                return cached
+        except (OSError, ValueError):
+            pass
     try:
-        data = json.load(urllib.request.urlopen(f"https://pypi.org/pypi/{name}/{version}/json", timeout=45))
+        with urllib.request.urlopen(f"https://pypi.org/pypi/{name}/{version}/json", timeout=45) as response:
+            data = json.load(response)
     except Exception:
-        data = {}
-    json.dump(data, open(path, "w"))
+        return {}
+    if not data:
+        return {}
+    tmp = path + ".tmp"
+    try:
+        os.makedirs(CACHE, exist_ok=True)
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f)
+        os.replace(tmp, path)
+    except OSError:
+        pass
     return data
 
 def requires(name: str, version: str) -> list[str]:
